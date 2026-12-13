@@ -178,7 +178,7 @@ test('production home page ships the top result, phone contact bar and FAQ that 
   assert.doesNotMatch(html, /100% results|average \d/i);
   // Phone bar uses the owner-approved number only.
   assert.match(html, /<a class="mobile-contact" href="tel:\+918830499339"/);
-  assert.match(html, /<a class="mobile-contact" href="https:\/\/wa\.me\/918830499339" target="_blank" rel="noopener"/);
+  assert.match(html, /<a class="mobile-contact" href="https:\/\/wa\.me\/918830499339\?text=Namaste!%20I%20would%20like%20to%20book%20a%20free%20demo%20class[^"]*" target="_blank" rel="noopener"/);
   assert.equal([...html.matchAll(/href="tel:\+(\d+)"/g)].filter(m => m[1] !== '918830499339').length, 0);
   // Structured FAQ data carries the updated answers.
   assert.match(html, /"name":"Is the demo class free\? What about fees\?"/);

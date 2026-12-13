@@ -65,7 +65,7 @@ export async function verifyProduction() {
     if (url === 'https://www.googletagmanager.com/gtag/js?id=G-4F7P27EQSF') return;
     // Contact links (not dependencies): only the owner-approved number, only on the home page's phone bar.
     const approved = settings.enquiry?.number_approved ? settings.enquiry.whatsapp_number : null;
-    if (from === 'index.html' && approved && (url === `tel:+${approved}` || url === `https://wa.me/${approved}`)) return;
+    if (from === 'index.html' && approved && (url === `tel:+${approved}` || url === `https://wa.me/${approved}` || url.startsWith(`https://wa.me/${approved}?text=`))) return;
     assert.doesNotMatch(url, /^(?:[a-z]+:|\/\/)/i, `Unexpected external dependency: ${url}`);
     const target = path.resolve(output, path.dirname(from), url.split(/[?#]/)[0]);
     assert.ok(target.startsWith(output + path.sep), `Asset escaped dist: ${url}`);
