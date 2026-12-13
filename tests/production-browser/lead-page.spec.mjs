@@ -86,7 +86,9 @@ test('phone bar offers Call, WhatsApp and the demo, and hides over the hero and 
   await page.goto('/');
   const bar = page.locator('.mobile-bar');
   await expect(bar.locator('a[href="tel:+918830499339"]')).toHaveText(/Call/);
-  await expect(bar.locator('a[href="https://wa.me/918830499339"]')).toHaveText(/WhatsApp/);
+  await expect(bar.locator('a[href^="https://wa.me/918830499339?text="]')).toHaveText(/WhatsApp/);
+  const wa = new URL(await bar.locator('a[href^="https://wa.me/"]').getAttribute('href'));
+  expect(wa.searchParams.get('text')).toBe('Namaste! I would like to book a free demo class at Vardhaman Academy. My child is in Class ');
   await expect(bar).toHaveClass(/mb-hide/);
   // Hidden means not painted at all and fully below the screen (Edge on Android drew it under its toolbar).
   await expect(bar).toBeHidden();
@@ -131,4 +133,33 @@ test('home page has no automated WCAG A/AA violations with the inline form', asy
   await page.evaluate(() => document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible', 'in')));
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).include('main').include('.mobile-bar').analyze();
   expect(results.violations.map(v => `${v.id}: ${v.nodes.map(n => n.target.join(' ')).join(', ')}`)).toEqual([]);
+});
+
+test('WhatsApp links beside the form and in the footer open with the same ready message', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await stub(page);
+  await page.goto('/');
+  for (const where of ['#enquiryAlt', '#footerContact']) {
+    const href = await page.locator(`${where} a[href^="https://wa.me/"]`).getAttribute('href');
+    expect(new URL(href).searchParams.get('text')).toMatch(/^Namaste! I would like to book a free demo class/);
+  }
+});
+
+test('a Call tap that cannot open the dialer shows the number with a Copy button', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']).catch(() => {});
+  await page.setViewportSize({ width: 390, height: 844 });
+  await stub(page);
+  await page.goto('/');
+  await page.locator('#about').scrollIntoViewIfNeeded();
+  // Simulate a browser that cannot open the phone app: the tap does nothing and the page stays in front.
+  // (Letting headless Chrome follow tel: opens an external-app prompt that swallows later clicks.)
+  await page.evaluate(() => document.addEventListener('click', e => { if (e.target.closest('a[href^="tel:"]')) e.preventDefault(); }));
+  await page.locator('.mobile-bar a[href^="tel:"]').click();
+  const toast = page.locator('.call-toast');
+  await expect(toast).toBeVisible({ timeout: 4000 });
+  await expect(toast).toContainText('+91 88304 99339');
+  await toast.locator('.call-toast-copy').click();
+  await expect(toast.locator('.call-toast-copy')).toHaveText(/Copied|\+91 88304 99339/);
+  await toast.locator('.call-toast-x').click();
+  await expect(toast).toHaveCount(0);
 });

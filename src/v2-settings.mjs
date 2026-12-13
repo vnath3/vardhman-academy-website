@@ -63,11 +63,16 @@ export function validateSettings(settings) {
   return settings;
 }
 
+// The message a parent's WhatsApp opens with, so the chat starts with intent instead of a blank box.
+export const WHATSAPP_TEXT = 'Namaste! I would like to book a free demo class at Vardhaman Academy. My child is in Class ';
+export const whatsappLink = number => `https://wa.me/${number}?text=${encodeURIComponent(WHATSAPP_TEXT)}`;
+
 export function siteRuntime(settings, { privateReview = false } = {}) {
   validateSettings(settings);
   return {
     privateReview,
     whatsappNumber: !privateReview && settings.enquiry.number_approved ? settings.enquiry.whatsapp_number : null,
+    whatsappText: WHATSAPP_TEXT,
     mapUrl: !privateReview && settings.location?.map_approved ? settings.location.map_url : null,
     leadsApi: !privateReview && settings.leads?.approved ? settings.leads.api_url : null,
     leadsEvents: !privateReview && settings.leads?.approved ? settings.leads.event_url : null
@@ -151,7 +156,7 @@ export function renderTopResult(results = [], { chip = false } = {}) {
 export function renderMobileContact(settings, { privateReview = false } = {}) {
   const { whatsappNumber: number } = siteRuntime(settings, { privateReview });
   if (!number) return '';
-  return `<a class="mobile-contact" href="tel:+${number}" aria-label="Call Vardhaman Academy"><span aria-hidden="true">📞</span><span class="mc-text">Call</span></a><a class="mobile-contact" href="https://wa.me/${number}" target="_blank" rel="noopener" aria-label="WhatsApp Vardhaman Academy"><span aria-hidden="true">💬</span><span class="mc-text">WhatsApp</span></a>`;
+  return `<a class="mobile-contact" href="tel:+${number}" aria-label="Call Vardhaman Academy"><span aria-hidden="true">📞</span><span class="mc-text">Call</span></a><a class="mobile-contact" href="${whatsappLink(number)}" target="_blank" rel="noopener" aria-label="WhatsApp Vardhaman Academy"><span aria-hidden="true">💬</span><span class="mc-text">WhatsApp</span></a>`;
 }
 
 export function renderSiteHtml(source, settings, { privateReview = false, media, galleryMedia = media, outcomesMedia = [], results = [] } = {}) {
