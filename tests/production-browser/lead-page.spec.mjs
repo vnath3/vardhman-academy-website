@@ -88,6 +88,10 @@ test('phone bar offers Call, WhatsApp and the demo, and hides over the hero and 
   await expect(bar.locator('a[href="tel:+918830499339"]')).toHaveText(/Call/);
   await expect(bar.locator('a[href="https://wa.me/918830499339"]')).toHaveText(/WhatsApp/);
   await expect(bar).toHaveClass(/mb-hide/);
+  // Hidden means not painted at all and fully below the screen (Edge on Android drew it under its toolbar).
+  await expect(bar).toBeHidden();
+  const box = await bar.boundingBox();
+  expect(box === null || box.y >= 844).toBe(true);
   await page.locator('#about').scrollIntoViewIfNeeded();
   await expect(bar).not.toHaveClass(/mb-hide/);
   await page.locator('#enquiryForm').scrollIntoViewIfNeeded();
