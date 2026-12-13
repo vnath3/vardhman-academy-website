@@ -912,3 +912,17 @@ html.mx-calm .mentor-handnote .mx-write { clip-path: none; animation: none; }
 @media (max-width: 520px) { .trust-inner { display: grid; grid-template-columns: 1fr; justify-items: start; } .trust-inner .trust-divider { display: none; } }
 .trust-item .emoji { width: 34px; flex: 0 0 34px; text-align: center; }
 @media (max-width: 520px) { .trust-inner .trust-item { justify-content: flex-start; } }
+
+/* ── Phone hero (≤780px): proof in the chip, offer + place in three lines, one-line lead ──
+   Desktop keeps the original hero; the phone-only spans are hidden there. */
+.badge-phone, .lead-short, .h1-place { display: none; }
+@media (max-width: 780px) {
+  .hero-parent .badge-wide, .hero-parent .lead-wide, .hero-parent .h1-short { display: none; }
+  .hero-parent .badge-phone, .hero-parent .lead-short, .hero-parent .h1-place { display: inline; }
+  .hero-parent .hero-badge { font-weight: 800; }
+  .hero-parent h1 { margin-bottom: 12px; }
+  .hero-parent h1 em { display: block; margin-top: 10px; font-size: .52em; line-height: 1.3; letter-spacing: -.2px; font-weight: 600; background: none; }
+  html.mx .hero-parent h1 .mx-em::after { display: none; }
+  .hero-parent .lead { font-size: 15px; font-weight: 700; color: #34505a; margin-bottom: 18px; }
+  .hero-parent .hero-trust { display: none; }
+}

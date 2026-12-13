@@ -137,12 +137,13 @@ export function renderConceptScript(source, { privateReview = false } = {}) {
 
 // Proof strip: the single highest published result, read from the same approved data as the results section,
 // so the figure can never drift from what the page shows below. Individual result only (no aggregate claim).
-export function renderTopResult(results = []) {
+export function renderTopResult(results = [], { chip = false } = {}) {
   let best = null;
   for (const { year, students } of results) for (const student of students) {
     if (!best || Number(student.percent) > Number(best.percent)) best = { year, percent: student.percent };
   }
   if (!best) return '';
+  if (chip) return ` · ${escape(best.percent)}% highest result`;
   return `<a class="trust-item trust-result" href="#outcomes"><span class="emoji">🏅</span><div><strong>${escape(best.percent)}%</strong><br><span>Highest result · ${escape(best.year)}</span></div></a><span class="trust-divider"></span>`;
 }
 
@@ -183,6 +184,7 @@ export function renderSiteHtml(source, settings, { privateReview = false, media,
   html = html.replace('<!-- site-metadata -->', metadata + '\n  <!-- structured-data -->');
   html = html.replace('<!-- gallery-section -->', sectionEnabled(settings, 'gallery') ? renderGallery(galleryMedia) : '');
   html = html.replace('<!-- outcomes-section -->', sectionEnabled(settings, 'outcomes') ? renderOutcomes(outcomesMedia, results) : '');
+  html = html.replace('<!-- proof-chip-result -->', sectionEnabled(settings, 'outcomes') ? renderTopResult(results, { chip: true }) : '');
   html = html.replace('<!-- proof-top-result -->', sectionEnabled(settings, 'outcomes') ? renderTopResult(results) : '');
   html = html.replace('<!-- mobile-contact -->', renderMobileContact(settings, { privateReview }));
   html = html.replace('<!-- hero-media -->', media?.hero

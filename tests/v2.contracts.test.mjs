@@ -96,7 +96,8 @@ test('V2 home page reads as a lead page: offer first, owner-confirmed free demo 
   const concept = await readFile(path.join(v2Source, 'concept.js'), 'utf8');
   const styles = await readFile(path.join(v2Source, 'v2.css'), 'utf8');
   // Hero states the offer and place before the emotional line.
-  assert.match(html, /<h1>Small-batch tuition for Classes 1–10\. <em>/);
+  assert.match(html, /<h1>Small-batch tuition for <span class="h1-short">Classes 1–10\.<\/span><span class="h1-place">Classes 1–10 in Bansilal Nagar\.<\/span> <em>/);
+  assert.match(html, /<span class="badge-phone">5,000\+ students taught<!-- proof-chip-result --><\/span>/);
   assert.match(html, /CBSE, SSC and ICSE, taught in English and Marathi/);
   // One call to action wording everywhere; the old wording and weak/unbacked phrases are gone.
   assert.doesNotMatch(html, /Book a demo class|affordable|Together they are experts|I can do it/);
