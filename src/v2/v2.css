@@ -926,3 +926,6 @@ html.mx-calm .mentor-handnote .mx-write { clip-path: none; animation: none; }
   .hero-parent .lead { font-size: 15px; font-weight: 700; color: #34505a; margin-bottom: 18px; }
   .hero-parent .hero-trust { display: none; }
 }
+/* Money reassurance right under the hero buttons */
+.hero-note { margin: 14px 0 0; font-size: 14px; font-weight: 700; color: #3f5a63; }
+@media (max-width: 780px) { .hero-note { text-align: center; margin-top: 10px; font-size: 13.5px; } }

@@ -22,7 +22,7 @@ export const PAGES = [
     title: 'Tuition for Classes 1–4 in Bansilal Nagar | Vardhaman Academy',
     description: 'Small-batch tuition for Classes 1–4 in Bansilal Nagar, Chhatrapati Sambhajinagar. English and Marathi. Book a free demo class at Vardhaman Academy.',
     h1: 'Tuition for <em>Classes 1–4</em> in Bansilal Nagar',
-    intro: 'The early years decide how a child feels about learning. At Vardhaman Academy we help children in Classes 1–4 understand their lessons, build reading and number confidence, and enjoy coming to class.',
+    intro: 'Every child learns at a different pace. Here, nobody rushes yours. The early years decide how a child feels about learning, and at Vardhaman Academy we help children in Classes 1–4 understand their lessons, build reading and number confidence, and enjoy coming to class.',
     sections: [
       ['What this stage needs', '<p>Children in Classes 1–4 are still forming habits. They need patience, simple explanations and a teacher who notices when something has not clicked yet. Small batches make that possible: nobody gets lost at the back.</p>'],
       ['How we work with your child', '<ul><li>We first understand where your child is right now, before planning anything.</li><li>Lessons follow your child\'s school (CBSE, SSC or ICSE) and are explained in English, Marathi or both.</li><li>Timings are planned around your child\'s school schedule.</li><li>We keep parents updated through calls, invitations to visit, and test results.</li></ul>'],
@@ -37,7 +37,7 @@ export const PAGES = [
     title: 'Tuition for Classes 5–7 in Bansilal Nagar | Vardhaman Academy',
     description: 'Small-batch tuition for Classes 5–7 in Bansilal Nagar, Chhatrapati Sambhajinagar. CBSE, SSC and ICSE, English and Marathi. Book a free demo class.',
     h1: 'Tuition for <em>Classes 5–7</em> in Bansilal Nagar',
-    intro: 'Classes 5–7 are where subjects get harder and gaps start to show. We help children build solid understanding now, so Class 8 and board years feel manageable instead of frightening.',
+    intro: 'Marks slipping in Class 5, 6 or 7? Usually one idea was missed a year or two back, not a weak child. We find that gap first and build solid understanding from there, so Class 8 and board years feel manageable instead of frightening.',
     sections: [
       ['What this stage needs', '<p>Children in Classes 5–7 are growing more independent, and more distracted. They need clear explanations, regular practice and someone who understands their behaviour, not only their marks. Small batches let the teacher spot a slipping subject early.</p>'],
       ['How we work with your child', '<ul><li>We start by understanding how your child is doing today.</li><li>We teach CBSE, SSC and ICSE syllabi in English, Marathi or both.</li><li>Timings follow your child\'s school schedule.</li><li>Parents hear from us through calls, visit invitations and test results.</li></ul>'],
@@ -52,7 +52,7 @@ export const PAGES = [
     title: 'Tuition for Classes 8–10 in Bansilal Nagar | Vardhaman Academy',
     description: 'Small-batch tuition for Classes 8–10 in Bansilal Nagar, Chhatrapati Sambhajinagar. CBSE, SSC and ICSE board preparation in English and Marathi.',
     h1: 'Tuition for <em>Classes 8–10</em> in Bansilal Nagar',
-    intro: 'These years carry real pressure: harder subjects, and the Class 10 board exam ahead. We help students understand the syllabus properly, practise steadily and walk into exams with confidence.',
+    intro: 'Board years without the panic. These years carry real pressure: harder subjects, and the Class 10 board exam ahead. We help students understand the syllabus properly, practise steadily and walk into exams with confidence.',
     sections: [
       ['What this stage needs', '<p>Students in Classes 8–10 need more than extra lectures. They need a clear plan, honest feedback and a teacher they are comfortable asking "silly" questions. We keep batches small so every student gets that attention.</p>'],
       ['How we work with your child', '<ul><li>We begin by understanding the student\'s current level in each subject.</li><li>We teach to the CBSE, SSC or ICSE syllabus, in English, Marathi or both.</li><li>Timings are planned around school hours and the student\'s other commitments.</li><li>Parents are kept informed through calls, visit invitations and test results.</li></ul>'],

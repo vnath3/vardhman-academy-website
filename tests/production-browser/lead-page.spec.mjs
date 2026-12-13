@@ -22,10 +22,10 @@ for (const width of [1440, 390]) {
     await stub(page);
     await page.goto('/');
     const heading = () => page.locator('h1').evaluate(h => h.innerText.replace(/\s+/g, ' ').trim());
-    if (width > 780) expect(await heading()).toMatch(/^Small-batch tuition for Classes 1–10\. Every child/);
+    if (width > 780) expect(await heading()).toMatch(/^Small-batch tuition for Classes 1–10\. Your child won.t sit unnoticed/);
     else {
       // Phone: offer + place in the headline, proof in the chip, one-line lead, all above the button.
-      expect(await heading()).toMatch(/^Small-batch tuition for Classes 1–10 in Bansilal Nagar\. Every child/);
+      expect(await heading()).toMatch(/^Small-batch tuition for Classes 1–10 in Bansilal Nagar\. Your child won.t sit unnoticed/);
       await expect(page.locator('.hero-badge .badge-phone')).toHaveText('5,000+ students taught · 98.8% highest result');
       await expect(page.locator('.hero-parent .lead-short')).toBeVisible();
       await expect(page.locator('.hero-parent .lead-wide')).toBeHidden();

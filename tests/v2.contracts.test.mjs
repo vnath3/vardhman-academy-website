@@ -119,3 +119,17 @@ test('V2 home page reads as a lead page: offer first, owner-confirmed free demo 
   const cssOrder = [...cssBlock.matchAll(/main > ([.#][\w-]+) \{ order: (\d+); \}/g)].sort((a, b) => a[2] - b[2]).map(m => m[1]);
   assert.deepEqual(cssOrder, domOrder);
 });
+
+test('V2 home page copy follows the parent-research brief (2026-12-13) and makes no unconfirmed promises', async () => {
+  const html = await readFile(path.join(v2Source, 'index.html'), 'utf8');
+  // The cross-band fear (invisible in a crowd) and the money reassurance sit in the hero.
+  assert.match(html, /<em>Your child won't sit unnoticed at the back here\.<\/em><\/h1>/);
+  assert.match(html, /<p class="hero-note">Free demo class\. Fees only after we understand your child\.<\/p>/);
+  // Scene-based worries, including not knowing what happens in class, and a no-blame close.
+  assert.equal((html.match(/class="worry-item"/g) || []).length, 4);
+  assert.match(html, /not a weak child/);
+  assert.match(html, /goes blank in tests\. Can you help\?/);
+  // Promises that need owner confirmation stay off the page.
+  assert.doesNotMatch(html, /call you today|within (an|1) hour|guarantee|100% result|best tuition/i);
+});
+

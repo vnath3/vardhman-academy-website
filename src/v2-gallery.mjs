@@ -11,7 +11,7 @@ export function renderGallery({ gallery: media = [], privateReview = false } = {
   return `<section class="v2-gallery" id="life-at-vardhaman" aria-labelledby="galleryTitle">
     <div class="container">
       <div class="gallery-intro">
-        <div><span class="eyebrow">Learning has many moments</span><h2 class="h2" id="galleryTitle">Beyond books. <span style="color:var(--blue)">Into life.</span></h2></div>
+        <div><span class="eyebrow">Learning has many moments</span><h2 class="h2" id="galleryTitle">Children learn best when they <span style="color:var(--blue)">want to come back.</span></h2></div>
         <p class="muted">From a spirited game of cricket to moments worth celebrating, here's a closer look at the people and experiences behind the academy.</p>
       </div>
       <span class="gallery-chip">${privateReview ? '✦ Real media · Private concept review' : 'Life at Vardhaman'}</span>
