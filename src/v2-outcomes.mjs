@@ -88,7 +88,7 @@ export function renderOutcomes(outcomes = [], results = []) {
       <div class="alumni-head reveal"><h3>Where some of our students are today</h3></div>
       <div class="outcome-grid">${cards}</div>` : '';
   const heading = results.length
-    ? `<span class="eyebrow">Real results</span><h2 class="h2" id="outcomesTitle">Our students' <span style="color:var(--blue)">results.</span></h2>`
+    ? `<span class="eyebrow">Real results</span><h2 class="h2" id="outcomesTitle">Real results, <span style="color:var(--blue)">year after year.</span></h2>`
     : `<span class="eyebrow">Real outcomes</span><h2 class="h2" id="outcomesTitle">Where some of our students <span style="color:var(--blue)">are today.</span></h2>`;
   return `<section class="v2-outcomes section-space" id="outcomes" aria-labelledby="outcomesTitle"><div class="container">
       <div class="intro center reveal">${heading}</div>

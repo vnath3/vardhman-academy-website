@@ -798,7 +798,7 @@ html.mx-calm .teacher-grid.mx-pre .mentor-event-photo, html.mx-calm .teacher-gri
   .footer h3.footer-h { margin-bottom: 6px; }
 }
 
-/* Lead popup: one component opened by every "Book a demo class" button (src/v2/popup.js). */
+/* Lead popup: one component opened by every "Book a free demo" button (src/v2/popup.js). */
 html.lead-lock { overflow: hidden; }
 .lead-pop { position: fixed; inset: 0; z-index: 160; display: none; align-items: center; justify-content: center; padding: 18px; background: rgba(7,24,34,.7); backdrop-filter: blur(6px); }
 .lead-pop.open { display: flex; }
@@ -856,3 +856,76 @@ html.lead-lock { overflow: hidden; }
 .lead-hint + .lead-error { margin-top: 6px; }
 .lead-submit:disabled { background: #b9c9cf; box-shadow: none; opacity: 1; cursor: not-allowed; transform: none; }
 .lead-hint:empty + .lead-error + .lead-submit { margin-top: 16px; }
+
+/* ── Lead-page pass (2026-12-13) ─────────────────────────────────────────────
+   Order: offer > proof > parents > how it starts > mentor > results > life > FAQ > book.
+   Must match the DOM order in concept.js. Each section's top wash starts from the colour above it. */
+main > .hero { order: 0; } main > .trust-strip { order: 1; } main > .parent-message { order: 2; }
+main > #first-month { order: 3; } main > .teacher { order: 4; } main > .v2-outcomes { order: 5; }
+main > .stories { order: 6; } main > .v2-gallery { order: 7; } main > .features { order: 8; }
+main > #brainlab { order: 9; } main > .faq { order: 10; } main > #enquiry { order: 11; }
+main > #first-month { background-color: #eef4fb; background-image: linear-gradient(180deg, #fffaf0 0, rgba(255,250,240,0) 130px); }
+main > .teacher { background-color: #fffaf0; background-image: linear-gradient(180deg, #eef4fb 0, rgba(238,244,251,0) 130px); }
+main > .faq { background-color: #fbfaf3; background-image: linear-gradient(180deg, #f3f9fa 0, rgba(243,249,250,0) 130px); }
+main > #enquiry { background-color: #e1f0e8; background-image: linear-gradient(180deg, #fbfaf3 0, rgba(251,250,243,0) 130px); }
+
+/* Proof strip: the top result links to the results section */
+a.trust-result { color: inherit; text-decoration: none; border-radius: 14px; }
+a.trust-result:hover span, a.trust-result:focus-visible span { text-decoration: underline; text-underline-offset: 3px; }
+a.trust-result:focus-visible { outline: 3px solid #bfe3f0; outline-offset: 4px; }
+
+/* Book a free demo: reasons on the left, the form on the right */
+.enquiry-points { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 10px; }
+.enquiry-points li { position: relative; padding-left: 30px; font-size: 15px; line-height: 1.5; color: #34505a; font-weight: 700; }
+.enquiry-points li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 21px; height: 21px; display: grid; place-items: center; border-radius: 50%; background: #d7ede7; color: #157ca5; font-size: 12px; font-weight: 900; }
+.form-lead .enquiry-alt { margin-top: 22px; font-size: 14px; line-height: 1.8; }
+.enquiry-alt:empty { display: none; }
+.enquiry-inline { padding: 30px 28px 26px; }
+.enquiry-inline .lead-form > .lead-label:first-child { margin-top: 0; }
+.enquiry-inline .lead-thanks { padding: 24px 0 12px; }
+@media (max-width: 780px) {
+  .form-lead { position: static; }
+  .enquiry-inline { padding: 24px 18px 20px; border-radius: 24px; }
+}
+
+/* Phone sticky bar: Call · WhatsApp · Book a free demo */
+.mobile-bar { display: none; }
+@media (max-width: 780px) {
+  .mobile-bar { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 85; display: flex; gap: 8px; transition: transform .25s ease, opacity .25s ease; }
+  .mobile-bar.mb-hide { transform: translateY(140%); opacity: 0; pointer-events: none; }
+  .mobile-bar .mobile-bottom { position: static; display: flex; align-items: center; justify-content: center; flex: 1 1 auto; min-height: 52px; padding: 0 14px; transform: none !important; opacity: 1 !important; pointer-events: auto !important; }
+  .mobile-contact { display: inline-flex; align-items: center; justify-content: center; gap: 5px; flex: 0 0 auto; min-height: 52px; padding: 0 13px; border-radius: 15px; background: #fffefa; color: #126c8d; border: 1.5px solid #9ccbdc; font-weight: 800; font-size: 14px; text-decoration: none; box-shadow: 0 10px 28px rgba(30,90,87,.18); }
+  .mobile-contact:focus-visible { outline: 3px solid #eecf75; }
+}
+@media (max-width: 360px) { .mobile-contact { padding: 0 10px; font-size: 13px; } .mobile-bar .mobile-bottom { padding: 0 10px; font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { .mobile-bar { transition: none; } }
+/* Contrast (WCAG AA) on the outcomes card, and a visible underline for the consent link in the form */
+.outcome-body p { color: #545d74; }
+.outcome-relationship { color: #23409a; }
+.lead-note a { text-decoration: underline; text-underline-offset: 2px; }
+/* Calm (reduced-motion) visitors see the hero note at once instead of a write-on that never plays */
+@media (prefers-reduced-motion: reduce) { html.mx .mentor-handnote .mx-write { clip-path: none; animation: none; } }
+html.mx-calm .mentor-handnote .mx-write { clip-path: none; animation: none; }
+.form-zone .enquiry { position: relative; z-index: 1; }
+@media (max-width: 780px) { .mobile-bar .mobile-bottom { white-space: nowrap; font-size: 15px; } }
+@media (max-width: 374px) { .mobile-contact { min-width: 52px; padding: 0 12px; } .mobile-contact .mc-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+@media (max-width: 520px) { .trust-inner { display: grid; grid-template-columns: 1fr; justify-items: start; } .trust-inner .trust-divider { display: none; } }
+.trust-item .emoji { width: 34px; flex: 0 0 34px; text-align: center; }
+@media (max-width: 520px) { .trust-inner .trust-item { justify-content: flex-start; } }
+
+/* ── Phone hero (≤780px): proof in the chip, offer + place in three lines, one-line lead ──
+   Desktop keeps the original hero; the phone-only spans are hidden there. */
+.badge-phone, .lead-short, .h1-place { display: none; }
+@media (max-width: 780px) {
+  .hero-parent .badge-wide, .hero-parent .lead-wide, .hero-parent .h1-short { display: none; }
+  .hero-parent .badge-phone, .hero-parent .lead-short, .hero-parent .h1-place { display: inline; }
+  .hero-parent .hero-badge { font-weight: 800; }
+  .hero-parent h1 { margin-bottom: 12px; }
+  .hero-parent h1 em { display: block; margin-top: 10px; font-size: .52em; line-height: 1.3; letter-spacing: -.2px; font-weight: 600; background: none; }
+  html.mx .hero-parent h1 .mx-em::after { display: none; }
+  .hero-parent .lead { font-size: 15px; font-weight: 700; color: #34505a; margin-bottom: 18px; }
+  .hero-parent .hero-trust { display: none; }
+}
+/* Money reassurance right under the hero buttons */
+.hero-note { margin: 14px 0 0; font-size: 14px; font-weight: 700; color: #3f5a63; }
+@media (max-width: 780px) { .hero-note { text-align: center; margin-top: 10px; font-size: 13.5px; } }

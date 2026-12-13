@@ -170,3 +170,18 @@ test('production artifact includes all approved bytes, excludes all other files 
   assert.equal(response.status, 206);
   assert.equal((await response.arrayBuffer()).byteLength, 16);
 });
+
+test('production home page ships the top result, phone contact bar and FAQ that match the approved data', async () => {
+  const { html } = await buildV2();
+  // Highest approved individual result, linked to the results section; never an aggregate claim.
+  assert.match(html, /<a class="trust-item trust-result" href="#outcomes">[\s\S]*?<strong>98\.8%<\/strong>[\s\S]*?Highest result · 2024–25/);
+  assert.doesNotMatch(html, /100% results|average \d/i);
+  // Phone bar uses the owner-approved number only.
+  assert.match(html, /<a class="mobile-contact" href="tel:\+918830499339"/);
+  assert.match(html, /<a class="mobile-contact" href="https:\/\/wa\.me\/918830499339" target="_blank" rel="noopener"/);
+  assert.equal([...html.matchAll(/href="tel:\+(\d+)"/g)].filter(m => m[1] !== '918830499339').length, 0);
+  // Structured FAQ data carries the updated answers.
+  assert.match(html, /"name":"Is the demo class free\? What about fees\?"/);
+  assert.match(html, /We call you back the same day to plan the free demo class/);
+  assert.doesNotMatch(html, /legacy printed banner/);
+});

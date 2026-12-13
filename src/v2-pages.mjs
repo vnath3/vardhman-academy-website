@@ -1,6 +1,6 @@
 // Static content pages (class bands, area, demo class, parent guides).
 // Facts here come only from what the academy has confirmed: Classes 1–10, CBSE/SSC/ICSE, English and Marathi,
-// small batches, timings that follow each school's schedule, demo class, fees discussed after understanding the child,
+// small batches, timings that follow each school's schedule, free demo class (owner-confirmed 2026-12-13), fees discussed after understanding the child,
 // parent updates by calls, visit invitations and test results. No fees, ranks or outcome claims.
 import { robotsPolicy } from './v2-settings.mjs';
 import { MR, MR_CHROME } from './v2-pages-mr.mjs';
@@ -10,7 +10,7 @@ const strip = value => value.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').repl
 const DATE = '2026-11-19';
 
 const CLASS_FAQ = [
-  ['Is a demo class available?', 'Yes. Book a demo class first so your child can see how it feels before deciding anything.'],
+  ['Is a demo class available?', 'Yes, and it is free. Book a free demo class first so your child can see how it feels before deciding anything.'],
   ['Which language are classes taught in?', 'Both English and Marathi, depending on what your child is comfortable with.'],
   ['How big are the batches?', 'Batches are small, so the teacher can give each child full attention.'],
   ['What about timings?', 'Timings depend on your child\'s school schedule. Tell us when school ends and we will plan around it.']
@@ -20,9 +20,9 @@ export const PAGES = [
   {
     slug: 'classes-1-4', kind: 'page', nav: 'Classes 1–4',
     title: 'Tuition for Classes 1–4 in Bansilal Nagar | Vardhaman Academy',
-    description: 'Small-batch tuition for Classes 1–4 in Bansilal Nagar, Chhatrapati Sambhajinagar. English and Marathi. Book a demo class at Vardhaman Academy.',
+    description: 'Small-batch tuition for Classes 1–4 in Bansilal Nagar, Chhatrapati Sambhajinagar. English and Marathi. Book a free demo class at Vardhaman Academy.',
     h1: 'Tuition for <em>Classes 1–4</em> in Bansilal Nagar',
-    intro: 'The early years decide how a child feels about learning. At Vardhaman Academy we help children in Classes 1–4 understand their lessons, build reading and number confidence, and enjoy coming to class.',
+    intro: 'Every child learns at a different pace. Here, nobody rushes yours. The early years decide how a child feels about learning, and at Vardhaman Academy we help children in Classes 1–4 understand their lessons, build reading and number confidence, and enjoy coming to class.',
     sections: [
       ['What this stage needs', '<p>Children in Classes 1–4 are still forming habits. They need patience, simple explanations and a teacher who notices when something has not clicked yet. Small batches make that possible: nobody gets lost at the back.</p>'],
       ['How we work with your child', '<ul><li>We first understand where your child is right now, before planning anything.</li><li>Lessons follow your child\'s school (CBSE, SSC or ICSE) and are explained in English, Marathi or both.</li><li>Timings are planned around your child\'s school schedule.</li><li>We keep parents updated through calls, invitations to visit, and test results.</li></ul>'],
@@ -35,9 +35,9 @@ export const PAGES = [
   {
     slug: 'classes-5-7', kind: 'page', nav: 'Classes 5–7',
     title: 'Tuition for Classes 5–7 in Bansilal Nagar | Vardhaman Academy',
-    description: 'Small-batch tuition for Classes 5–7 in Bansilal Nagar, Chhatrapati Sambhajinagar. CBSE, SSC and ICSE, English and Marathi. Book a demo class.',
+    description: 'Small-batch tuition for Classes 5–7 in Bansilal Nagar, Chhatrapati Sambhajinagar. CBSE, SSC and ICSE, English and Marathi. Book a free demo class.',
     h1: 'Tuition for <em>Classes 5–7</em> in Bansilal Nagar',
-    intro: 'Classes 5–7 are where subjects get harder and gaps start to show. We help children build solid understanding now, so Class 8 and board years feel manageable instead of frightening.',
+    intro: 'Marks slipping in Class 5, 6 or 7? Usually one idea was missed a year or two back, not a weak child. We find that gap first and build solid understanding from there, so Class 8 and board years feel manageable instead of frightening.',
     sections: [
       ['What this stage needs', '<p>Children in Classes 5–7 are growing more independent, and more distracted. They need clear explanations, regular practice and someone who understands their behaviour, not only their marks. Small batches let the teacher spot a slipping subject early.</p>'],
       ['How we work with your child', '<ul><li>We start by understanding how your child is doing today.</li><li>We teach CBSE, SSC and ICSE syllabi in English, Marathi or both.</li><li>Timings follow your child\'s school schedule.</li><li>Parents hear from us through calls, visit invitations and test results.</li></ul>'],
@@ -52,7 +52,7 @@ export const PAGES = [
     title: 'Tuition for Classes 8–10 in Bansilal Nagar | Vardhaman Academy',
     description: 'Small-batch tuition for Classes 8–10 in Bansilal Nagar, Chhatrapati Sambhajinagar. CBSE, SSC and ICSE board preparation in English and Marathi.',
     h1: 'Tuition for <em>Classes 8–10</em> in Bansilal Nagar',
-    intro: 'These years carry real pressure: harder subjects, and the Class 10 board exam ahead. We help students understand the syllabus properly, practise steadily and walk into exams with confidence.',
+    intro: 'Board years without the panic. These years carry real pressure: harder subjects, and the Class 10 board exam ahead. We help students understand the syllabus properly, practise steadily and walk into exams with confidence.',
     sections: [
       ['What this stage needs', '<p>Students in Classes 8–10 need more than extra lectures. They need a clear plan, honest feedback and a teacher they are comfortable asking "silly" questions. We keep batches small so every student gets that attention.</p>'],
       ['How we work with your child', '<ul><li>We begin by understanding the student\'s current level in each subject.</li><li>We teach to the CBSE, SSC or ICSE syllabus, in English, Marathi or both.</li><li>Timings are planned around school hours and the student\'s other commitments.</li><li>Parents are kept informed through calls, visit invitations and test results.</li></ul>'],
@@ -74,29 +74,29 @@ export const PAGES = [
       ['Find us', '<p>We are in Bansilal Nagar, Chhatrapati Sambhajinagar. Search "Vardhaman Academy Bansilal Nagar" on Google Maps to get directions, or use the Call button on our main page and we will guide you.</p>'],
       ['Meet the teacher', '<p>Rushabh Sir is a young engineer by background, comfortable with technology, and understands how students think and behave, including the distractions that come with growing up. He also believes students need friends, games and celebrations, not only books.</p>']
     ],
-    mr: 'वर्धमान अकॅडमी — बन्सीलाल नगर, छत्रपती संभाजीनगर येथे इयत्ता १ ते १० साठी शिकवणी. ऋषभ सर यांच्या मार्गदर्शनाखाली लहान बॅचमध्ये. डेमो क्लास उपलब्ध.',
+    mr: 'वर्धमान अकॅडमी — बन्सीलाल नगर, छत्रपती संभाजीनगर येथे इयत्ता १ ते १० साठी शिकवणी. ऋषभ सर यांच्या मार्गदर्शनाखाली लहान बॅचमध्ये. मोफत डेमो क्लास उपलब्ध.',
     faq: [
       ['Where is Vardhaman Academy?', 'In Bansilal Nagar, Chhatrapati Sambhajinagar. Search "Vardhaman Academy Bansilal Nagar" on Google Maps.'],
       ['Which classes do you teach?', 'Classes 1 to 10, for CBSE, SSC and ICSE students.'],
-      ['Is there a demo class?', 'Yes, a demo class is available.']
+      ['Is there a demo class?', 'Yes, a free demo class is available.']
     ],
     related: ['classes-1-4', 'classes-5-7', 'classes-8-10', 'demo-class']
   },
   {
     slug: 'demo-class', kind: 'page', nav: 'Demo class',
-    title: 'Book a Demo Class | Vardhaman Academy, Bansilal Nagar',
-    description: 'Book a demo class at Vardhaman Academy, Bansilal Nagar. See how Classes 1–10 tuition works in small batches before you decide.',
-    h1: 'Start with a <em>demo class</em>',
-    intro: 'Choosing a tuition for your child is a big decision. A demo class lets your child and you see how we teach before committing to anything.',
+    title: 'Book a Free Demo Class | Vardhaman Academy, Bansilal Nagar',
+    description: 'Book a free demo class at Vardhaman Academy, Bansilal Nagar. See how Classes 1–10 tuition works in small batches before you decide.',
+    h1: 'Start with a <em>free demo class</em>',
+    intro: 'Choosing a tuition for your child is a big decision. A free demo class lets your child and you see how we teach before committing to anything.',
     sections: [
-      ['How it starts', '<ol><li><strong>Tell us about your child.</strong> Share the class, board and what worries you most, using the enquiry on our main page.</li><li><strong>Attend a demo class.</strong> Your child experiences a lesson in a small batch.</li><li><strong>We understand how your child is doing.</strong> The teacher looks at current understanding, not just marks.</li><li><strong>We talk about the plan.</strong> Only after that do we discuss fees, because the right plan depends on your child.</li></ol>'],
-      ['Fees', '<p>Our fees are affordable. We discuss them after we understand how your child is currently doing, so the plan fits the child.</p>'],
+      ['How it starts', '<ol><li><strong>Tell us about your child.</strong> Share the class, board and what worries you most, using the enquiry on our main page.</li><li><strong>Attend a free demo class.</strong> Your child experiences a lesson in a small batch.</li><li><strong>We understand how your child is doing.</strong> The teacher looks at current understanding, not just marks.</li><li><strong>We talk about the plan.</strong> Only after that do we discuss fees, because the right plan depends on your child.</li></ol>'],
+      ['Fees', '<p>The demo class is free. We discuss tuition fees only after we understand how your child is currently doing, so the plan fits the child.</p>'],
       ['Language and timings', '<p>Classes are in English, Marathi or both. Timings follow your child\'s school schedule.</p>'],
       ['After joining', '<p>We keep parents updated through calls, invitations to visit, and test results.</p>']
     ],
-    mr: 'डेमो क्लास उपलब्ध आहे. आपल्या पाल्याला शिकवण्याची पद्धत अनुभवा, मग निर्णय घ्या. इयत्ता १ ते १०, इंग्रजी आणि मराठी दोन्हीत.',
+    mr: 'मोफत डेमो क्लास उपलब्ध आहे. आपल्या पाल्याला शिकवण्याची पद्धत अनुभवा, मग निर्णय घ्या. इयत्ता १ ते १०, इंग्रजी आणि मराठी दोन्हीत.',
     faq: [
-      ['Is the demo class free?', 'Please ask us when you enquire. We will tell you the details clearly.'],
+      ['Is the demo class free?', 'Yes. The demo class is free. Leave your number and we call you back the same day to plan it.'],
       ['Who should attend?', 'Your child, with a parent if you wish. Parents are welcome to visit.']
     ],
     related: ['classes-1-4', 'classes-5-7', 'classes-8-10', 'tuition-bansilal-nagar']
@@ -140,7 +140,7 @@ export const PAGES = [
     intro: 'Choosing a tuition is easier when you know what to ask. Use this checklist with any academy, including ours.',
     sections: [
       ['The questions', '<ol><li><strong>How big are the batches?</strong> Smaller batches usually mean more attention.</li><li><strong>Which language is used?</strong> Make sure it matches how your child learns best.</li><li><strong>Do timings fit my child\'s school schedule?</strong></li><li><strong>Is there a demo class?</strong> Let your child try before you decide.</li><li><strong>Do you understand my child\'s level before planning?</strong></li><li><strong>How will I be updated?</strong> Calls, visits and test results are good signs.</li><li><strong>Is the syllabus matched to my child\'s board?</strong> CBSE, SSC and ICSE differ.</li><li><strong>How are fees explained?</strong> A good academy explains fees after understanding the child.</li></ol>'],
-      ['How we answer these', '<p>At Vardhaman Academy: small batches, English and Marathi, timings planned around the school schedule, a demo class, and parent updates through calls, visits and test results. We discuss fees after understanding how your child is doing.</p>']
+      ['How we answer these', '<p>At Vardhaman Academy: small batches, English and Marathi, timings planned around the school schedule, a free demo class, and parent updates through calls, visits and test results. We discuss fees after understanding how your child is doing.</p>']
     ],
     faq: [], related: ['demo-class', 'classes-8-10', 'tuition-bansilal-nagar']
   }
@@ -223,7 +223,7 @@ export function renderPage(page, settings, { privateReview = false, media = null
     return `<a class="related-link" href="${prefix}${slug}/">${esc(target.nav)} →</a>`;
   }).join('');
   const body = `<body class="consent-page content-page">
-  <header class="site-header"><nav class="container nav" aria-label="Main navigation">${logoMarkup(media, prefix)}<a class="btn primary nav-cta" href="${prefix}index.html#enquiry">${mr ? T.cta : 'Book a demo class'}</a></nav></header>
+  <header class="site-header"><nav class="container nav" aria-label="Main navigation">${logoMarkup(media, prefix)}<a class="btn primary nav-cta" href="${prefix}index.html#enquiry">${mr ? T.cta : 'Book a free demo class'}</a></nav></header>
   <main id="main" class="consent-main">
     <div class="container consent-wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="${prefix}index.html">${mr ? T.home : 'Home'}</a> / ${page.kind === 'guide' ? `<a href="${prefix}guides/">Guides</a> / ` : ''}<span>${esc(page.nav)}</span></nav>
@@ -232,7 +232,7 @@ export function renderPage(page, settings, { privateReview = false, media = null
       ${page.sections.map(([heading, html]) => `<h2>${esc(heading)}</h2>\n      ${html}`).join('\n      ')}
       ${page.mr ? `<p class="mr-note" lang="mr">${esc(page.mr)}</p>` : ''}
       ${page.faq?.length ? `<h2>${mr ? T.faq : 'Common questions'}</h2>\n      ${page.faq.map(([q, a]) => `<h3 class="faq-q">${esc(q)}</h3><p>${esc(a)}</p>`).join('\n      ')}` : ''}
-      <div class="page-cta"><strong>${mr ? T.ctaHeading : 'Want to see how it works for your child?'}</strong><p>${mr ? T.ctaText : 'Tell us the class and what worries you. We will help you start with a demo class.'}</p><a class="btn primary" href="${prefix}index.html#enquiry">${mr ? T.cta : 'Book a demo class'}</a></div>
+      <div class="page-cta"><strong>${mr ? T.ctaHeading : 'Want to see how it works for your child?'}</strong><p>${mr ? T.ctaText : 'Tell us the class and what worries you. We call you back the same day to plan a free demo class.'}</p><a class="btn primary" href="${prefix}index.html#enquiry">${mr ? T.cta : 'Book a free demo class'}</a></div>
       ${related ? `<h2>${mr ? T.more : 'Keep reading'}</h2><div class="related">${related}</div>` : ''}
     </div>
   </main>
@@ -247,7 +247,7 @@ export function renderPage(page, settings, { privateReview = false, media = null
 }
 
 export function renderClassesIndex(settings, { privateReview = false, media = null } = {}) {
-  return renderIndex({ settings, privateReview, media, slug: 'classes', crumb: 'Classes', title: 'Classes 1-10 Tuition in Bansilal Nagar | Vardhaman Academy', description: 'Find the right class: tuition for Classes 1-4, 5-7 and 8-10 at Vardhaman Academy, Bansilal Nagar. Small batches, English and Marathi.', h1: 'Find the right <em>class</em> for your child', lead: 'Pick your child\'s stage. Every page explains how we work, and a demo class is available.', items: PAGES.filter(p => ['classes-1-4', 'classes-5-7', 'classes-8-10', 'tuition-bansilal-nagar', 'demo-class'].includes(p.slug)).map(p => [p.slug, strip(p.h1), p.description]) });
+  return renderIndex({ settings, privateReview, media, slug: 'classes', crumb: 'Classes', title: 'Classes 1-10 Tuition in Bansilal Nagar | Vardhaman Academy', description: 'Find the right class: tuition for Classes 1-4, 5-7 and 8-10 at Vardhaman Academy, Bansilal Nagar. Small batches, English and Marathi.', h1: 'Find the right <em>class</em> for your child', lead: 'Pick your child\'s stage. Every page explains how we work, and a free demo class is available.', items: PAGES.filter(p => ['classes-1-4', 'classes-5-7', 'classes-8-10', 'tuition-bansilal-nagar', 'demo-class'].includes(p.slug)).map(p => [p.slug, strip(p.h1), p.description]) });
 }
 
 export function renderGuidesIndex(settings, { privateReview = false, media = null } = {}) {
@@ -261,7 +261,7 @@ function renderIndex({ settings, privateReview, media, slug, crumb, title, descr
   const list = items.map(([target, heading, text]) => `<li><a href="${prefix}${target}/"><strong>${esc(heading)}</strong></a><p>${esc(text)}</p></li>`).join('\n        ');
   return head({ title, description, canonical, robots: robotsPolicy(settings, { privateReview }), prefix, jsonLd: ld(graph), privateReview, media }) + `
 <body class="consent-page content-page">
-  <header class="site-header"><nav class="container nav" aria-label="Main navigation">${logoMarkup(media, prefix)}<a class="btn primary nav-cta" href="${prefix}index.html#enquiry">Book a demo class</a></nav></header>
+  <header class="site-header"><nav class="container nav" aria-label="Main navigation">${logoMarkup(media, prefix)}<a class="btn primary nav-cta" href="${prefix}index.html#enquiry">Book a free demo class</a></nav></header>
   <main id="main" class="consent-main">
     <div class="container consent-wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="${prefix}index.html">Home</a> / <span>${esc(crumb)}</span></nav>

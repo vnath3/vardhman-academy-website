@@ -1,6 +1,6 @@
 
     const $=(s)=>document.querySelector(s), $$=(s)=>Array.from(document.querySelectorAll(s));
-    const main=$('main');['.hero','.trust-strip','.parent-message','.teacher','.v2-outcomes','.stories','.v2-gallery','.features','#first-month','#brainlab','.faq','#enquiry'].forEach(selector=>{const section=$(selector);if(section)main.append(section);});
+    const main=$('main');['.hero','.trust-strip','.parent-message','#first-month','.teacher','.v2-outcomes','.stories','.v2-gallery','.features','#brainlab','.faq','#enquiry'].forEach(selector=>{const section=$(selector);if(section)main.append(section);});
     $('#year').textContent=new Date().getFullYear();
     $('#mobileToggle').addEventListener('click',()=>{const open=$('#navLinks').classList.toggle('open');$('#mobileToggle').setAttribute('aria-expanded',String(open));$('#mobileToggle').textContent=open?'×':'☰';});
     $$('#navLinks a').forEach(a=>a.addEventListener('click',()=>{$('#navLinks').classList.remove('open');$('#mobileToggle').setAttribute('aria-expanded','false');$('#mobileToggle').textContent='☰';}));
@@ -618,7 +618,7 @@
 
 /* Sticky enquiry bar: only after the hero button has scrolled away, and never over the form */
 (function () {
-  var bar = document.querySelector('.mobile-bottom');
+  var bar = document.querySelector('.mobile-bar') || document.querySelector('.mobile-bottom');
   var hero = document.querySelector('.hero-actions .btn.primary');
   var form = document.querySelector('#enquiry');
   if (!bar || !hero || !('IntersectionObserver' in window)) return;
