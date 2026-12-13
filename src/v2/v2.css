@@ -929,3 +929,13 @@ html.mx-calm .mentor-handnote .mx-write { clip-path: none; animation: none; }
 /* Money reassurance right under the hero buttons */
 .hero-note { margin: 14px 0 0; font-size: 14px; font-weight: 700; color: #3f5a63; }
 @media (max-width: 780px) { .hero-note { text-align: center; margin-top: 10px; font-size: 13.5px; } }
+
+/* Hidden floating controls must not paint at all. Some mobile browsers (seen in Edge on Android) draw
+   page layers under their own bottom toolbar, so a bar that is only faded and nudged below the fold
+   can show through there. Hidden = fully below the screen and visibility:hidden once the slide ends. */
+@media (max-width: 780px) {
+  .mobile-bar { transition: transform .25s ease, opacity .25s ease, visibility 0s linear 0s; }
+  .mobile-bar.mb-hide { transform: translateY(calc(100% + 40px + env(safe-area-inset-bottom))); visibility: hidden; transition: transform .25s ease, opacity .25s ease, visibility 0s linear .25s; }
+}
+.back-to-top:not(.visible) { visibility: hidden; transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s; }
+.back-to-top.visible { visibility: visible; }
