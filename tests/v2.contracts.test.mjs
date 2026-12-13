@@ -26,7 +26,7 @@ test('V2 source preserves illustrative stories, demo enquiry, exact logo crop an
   const styles = await readFile(path.join(v2Source, 'v2.css'), 'utf8');
   const script = await readFile(path.join(v2Source, 'v2.js'), 'utf8');
   assert.match(html, /illustrative sample content, not verified alumni testimonials/);
-  assert.match(html, /<a href="#enquiry" class="btn primary">Book a demo class<\/a>/);
+  assert.match(html, /<a href="#enquiry" class="btn primary">Book a free demo class<\/a>/);
   assert.doesNotMatch(html, /type="(email|tel)"|name="(email|phone)"/);
   // Lead capture lives in popup.js and asks for exactly three things: name, mobile number, class band.
   const popup = await readFile(path.join(v2Source, 'popup.js'), 'utf8');
@@ -88,4 +88,33 @@ test('V2 serves selected originals on loopback, supports video ranges and reject
   const range = await fetch(`${base}/media/video/outdoor-event-vid-04.mp4`, { headers: { Range: 'bytes=0-63' } });
   assert.equal(range.status, 206);
   assert.equal((await range.arrayBuffer()).byteLength, 64);
+});
+
+test('V2 home page reads as a lead page: offer first, owner-confirmed free demo and same-day callback, no stale copy', async () => {
+  const html = await readFile(path.join(v2Source, 'index.html'), 'utf8');
+  const popup = await readFile(path.join(v2Source, 'popup.js'), 'utf8');
+  const concept = await readFile(path.join(v2Source, 'concept.js'), 'utf8');
+  const styles = await readFile(path.join(v2Source, 'v2.css'), 'utf8');
+  // Hero states the offer and place before the emotional line.
+  assert.match(html, /<h1>Small-batch tuition for Classes 1–10\. <em>/);
+  assert.match(html, /CBSE, SSC and ICSE, taught in English and Marathi/);
+  // One call to action wording everywhere; the old wording and weak/unbacked phrases are gone.
+  assert.doesNotMatch(html, /Book a demo class|affordable|Together they are experts|I can do it/);
+  assert.doesNotMatch(popup, /Request a call back|Book a demo class'/);
+  assert.match(popup, /We call you back the same day/);
+  assert.match(html, /demo class is free/);
+  // The same three-field form renders inline in #enquiryForm and in the popup, with separate ids.
+  assert.match(html, /id="enquiryForm"/);
+  assert.match(popup, /formMarkup\('lead', true\)/);
+  assert.match(popup, /formMarkup\('inline', false\)/);
+  // The auto-popup never interrupts a parent at the inline form.
+  assert.match(popup, /!inlineSeen/);
+  // Build-time slots for the proof strip result and the phone Call/WhatsApp bar.
+  assert.match(html, /<!-- proof-top-result -->/);
+  assert.match(html, /<div class="mobile-bar"><!-- mobile-contact -->/);
+  // DOM order in concept.js matches the CSS visual order.
+  const domOrder = JSON.parse(concept.match(/\[('\.hero'[^\]]*)\]/)[0].replace(/'/g, '"'));
+  const cssBlock = styles.slice(styles.lastIndexOf('Lead-page pass'));
+  const cssOrder = [...cssBlock.matchAll(/main > ([.#][\w-]+) \{ order: (\d+); \}/g)].sort((a, b) => a[2] - b[2]).map(m => m[1]);
+  assert.deepEqual(cssOrder, domOrder);
 });

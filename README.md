@@ -6,6 +6,10 @@ The current owner-confirmed offer is **Classes 1–10**, and the mentor's public
 
 The current public teaching count is **5,000+**, supplied by the owner. Public builds omit the sample alumni carousel and unfinished review/launch copy; private review retains the carousel. The gallery starts with one row and supports View all / Show fewer. See [the Batch 3 content inventory and test report](docs/BATCH3_TEST_REPORT.md) for removals, browser checks and remaining work.
 
+## Lead-page pass (2026-12-13, branch `preview`)
+
+The home page is a lead page, not a brochure. Owner-confirmed on 2026-12-13: **the demo class is free**, and parents get a **same-day call back**; fees stay "discussed after assessment" with no figure. Changes: offer-first hero (Classes 1–10, boards, languages, free demo), proof strip with the highest published result (built from `content/v2-results.json`, never an aggregate claim), order hero > proof > parents > how it starts > mentor > results > life > FAQ > book, a shorter mentor section, one CTA wording ("Book a free demo class"), the same three-field lead form inline in `#enquiryForm` as well as in the popup (`popup.js`, trigger `inline`), and a phone bar with Call · WhatsApp · Book free demo (approved number only, rendered at build). The auto-popup never opens while a parent is at the inline form. Browser checks: `npx playwright test --config playwright.production.config.mjs --project=Chrome lead-page` (all network stubbed; no real leads).
+
 ## Local V2 review
 
 ```powershell

@@ -135,6 +135,24 @@ export function renderConceptScript(source, { privateReview = false } = {}) {
   return privateReview ? source : source.replace(/\s*\/\/ private-stories:start[\s\S]*?\/\/ private-stories:end\r?\n/g, '\n');
 }
 
+// Proof strip: the single highest published result, read from the same approved data as the results section,
+// so the figure can never drift from what the page shows below. Individual result only (no aggregate claim).
+export function renderTopResult(results = []) {
+  let best = null;
+  for (const { year, students } of results) for (const student of students) {
+    if (!best || Number(student.percent) > Number(best.percent)) best = { year, percent: student.percent };
+  }
+  if (!best) return '';
+  return `<a class="trust-item trust-result" href="#outcomes"><span class="emoji">🏅</span><div><strong>${escape(best.percent)}%</strong><br><span>Highest result · ${escape(best.year)}</span></div></a><span class="trust-divider"></span>`;
+}
+
+// Phone sticky bar: Call and WhatsApp beside the demo button, only with the owner-approved number and never in private review.
+export function renderMobileContact(settings, { privateReview = false } = {}) {
+  const { whatsappNumber: number } = siteRuntime(settings, { privateReview });
+  if (!number) return '';
+  return `<a class="mobile-contact" href="tel:+${number}" aria-label="Call Vardhaman Academy"><span aria-hidden="true">📞</span><span class="mc-text">Call</span></a><a class="mobile-contact" href="https://wa.me/${number}" target="_blank" rel="noopener" aria-label="WhatsApp Vardhaman Academy"><span aria-hidden="true">💬</span><span class="mc-text">WhatsApp</span></a>`;
+}
+
 export function renderSiteHtml(source, settings, { privateReview = false, media, galleryMedia = media, outcomesMedia = [], results = [] } = {}) {
   validateSettings(settings);
   const seo = settings.seo;
@@ -165,6 +183,8 @@ export function renderSiteHtml(source, settings, { privateReview = false, media,
   html = html.replace('<!-- site-metadata -->', metadata + '\n  <!-- structured-data -->');
   html = html.replace('<!-- gallery-section -->', sectionEnabled(settings, 'gallery') ? renderGallery(galleryMedia) : '');
   html = html.replace('<!-- outcomes-section -->', sectionEnabled(settings, 'outcomes') ? renderOutcomes(outcomesMedia, results) : '');
+  html = html.replace('<!-- proof-top-result -->', sectionEnabled(settings, 'outcomes') ? renderTopResult(results) : '');
+  html = html.replace('<!-- mobile-contact -->', renderMobileContact(settings, { privateReview }));
   html = html.replace('<!-- hero-media -->', media?.hero
     ? `<img class="mentor-portrait" src="${escape(media.hero)}" alt="${escape(media.heroAlt)}" loading="eager" fetchpriority="high">`
     : '<span class="portrait-note">Rushabh Mutha · Vardhaman Academy</span>');
